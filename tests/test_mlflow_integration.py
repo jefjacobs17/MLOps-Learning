@@ -61,7 +61,7 @@ def test_mlflow_logs_model_and_metrics(monkeypatch):
     )
 
     # 6. Execute the real application logic
-    save_iris_model.main()
+    save_iris_model.main([])
 
     # 7. Verify interactions
     fake_pipeline.assert_called_once_with(

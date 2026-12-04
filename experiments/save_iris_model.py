@@ -2,9 +2,12 @@ import mlflow
 import mlflow.sklearn
 
 from mlflow.models import infer_signature
-from src.train_pipeline import run_pipeline
+from src.train_pipeline import parse_args ,run_pipeline
 
-def main():
+
+
+def main(argv =None):
+    args = parse_args(argv)
     mlflow.set_tracking_uri("http://127.0.0.1:5000")
     mlflow.set_experiment("iris-week3-learning")
 
@@ -12,9 +15,9 @@ def main():
     with mlflow.start_run(run_name="iris-save-load") as run:
 
         results = run_pipeline(
-        test_size=0.2,
-        seed=42,
-        return_artifacts=True
+            test_size=args.test_size,
+            seed=args.seed,
+            return_artifacts=True
         )
 
         model = results["model"]
@@ -23,8 +26,8 @@ def main():
     
 
         # Track configuration and performance
-        mlflow.log_param("test_size", 0.2)
-        mlflow.log_param("seed", 42)
+        mlflow.log_param("test_size", args.test_size)
+        mlflow.log_param("seed", args.seed)
         mlflow.log_metric("accuracy", float(accuracy))
 
         # Prepare a sample for testing the saved model
