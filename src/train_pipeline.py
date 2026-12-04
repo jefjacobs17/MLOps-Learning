@@ -33,7 +33,7 @@ def parse_args(argv=None):
 
     return parser.parse_args(argv)
 
-def run_pipeline(test_size=0.2, seed=42):
+def run_pipeline(test_size=0.2, seed=42, return_artifacts=False):
 
     # Validate configuration
     if not 0 < test_size < 1:
@@ -78,11 +78,16 @@ def run_pipeline(test_size=0.2, seed=42):
 
     logger.info("Model accuracy: %.3f", accuracy)
 
-    return {
+    results = {
         "accuracy": float(accuracy),
         "train_rows": len(X_train),
         "test_rows": len(X_test)
     }
+
+    if return_artifacts:
+        results["model"] = model
+        results["input_example"] = X_test.iloc[:5].copy()
+    return results
 
 def main(argv=None):
 
