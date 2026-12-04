@@ -13,3 +13,9 @@ __pycache__/
 
 # Allow a safe example configuration
 !.env.example
+
+# MLflow local tracking data
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
