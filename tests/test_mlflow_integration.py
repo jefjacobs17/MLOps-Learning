@@ -61,17 +61,17 @@ def test_mlflow_logs_model_and_metrics(monkeypatch):
     )
 
     # 6. Execute the real application logic
-    save_iris_model.main()
+    save_iris_model.main(["--test-size", "0.3", "--seed", "123"])
 
     # 7. Verify interactions
     fake_pipeline.assert_called_once_with(
-        test_size=0.2,
-        seed=42,
+        test_size=0.3,
+        seed=123,
         return_artifacts=True
     )
 
-    fake_mlflow.log_param.assert_any_call("test_size", 0.2)
-    fake_mlflow.log_param.assert_any_call("seed", 42)
+    fake_mlflow.log_param.assert_any_call("test_size", 0.3)
+    fake_mlflow.log_param.assert_any_call("seed", 123)
 
     fake_mlflow.log_metric.assert_called_once_with(
         "accuracy", 0.9
